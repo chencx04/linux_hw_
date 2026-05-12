@@ -29,10 +29,12 @@ int main(int argc, char** argv) {
 
     
     // 每个进程分配到的数据个数
-    int number0 = N / size + 1;
+    int number0 = N / size;
     int number = number0;
-    if (rank == size - 1) {
-        number = N - number0 * (size-1);
+    for (int i = 0; i < N - number0*size; i=i+1){
+	    if (rank == i){
+		    number = number0 + 1;
+	    }
     }
 
     // 每个进程计算本地子向量的点积
