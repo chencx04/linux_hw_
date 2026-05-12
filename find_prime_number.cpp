@@ -21,27 +21,24 @@ int main(int argc, char** argv) {
     int i = 3;
     int is_prime = 1;
     int count = 0;
-    while (scale * size + rank <= MAX){
+    while (scale * size * 2 + rank * 2 - 1 <= MAX){
         // 判断x是否是素数
-        x = scale * size + rank;
+	// 这里x是该数的序号
+    	x = scale * size + rank;
+	x = 2 * x - 1; // 排除了偶数，所以要变换一下
         if (x > 2){
-            if (x % 2 == 0){
-                is_prime = 0;
-            }
-	    else{
-            	i = 3;
-            	while (i*i <= x){
-                	if (x % i == 0){
-                    		is_prime = 0;
-                    		break;
-                	}
-                	i = i + 2;
-	    	}
+	    i = 3;
+            while (i*i <= x){
+                if (x % i == 0){
+                    	is_prime = 0;
+                    	break;
+                }
+                i = i + 2;
 	    }
 	    if (is_prime == 1){
 		    count = count + 1;
 	    }
-        }
+	}
         is_prime = 1;
         scale = scale + 1;
     }
