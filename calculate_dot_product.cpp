@@ -25,11 +25,9 @@ int main(int argc, char** argv) {
     
     // 每个进程分配到的数据个数
     int number0 = N / size + 1;
-    if rank == size - 1 {
+    int number = number0;
+    if (rank == size - 1) {
         number = N - number0 * (size-1);
-    }
-    else{
-        number = number0;
     }
 
     // 每个进程计算本地子向量的点积
@@ -44,9 +42,11 @@ int main(int argc, char** argv) {
 
     int dot_product = 0;
     // 规约求和 + 存储数据
-    MPI_Reduce_scatter(c, &dot_product, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
+    int lena[size] = {0};
+    lena[0] = 1;
+    MPI_Reduce_scatter(&c, &dot_product, lena, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
 
-    if rank == 0{
+    if (rank == 0){
         result = dot_product;
     }
 
@@ -55,5 +55,5 @@ int main(int argc, char** argv) {
     MPI_Finalize();
 
     printf("the dot product of A and B is %d \n",result);
-    printf("the time is %.4e \n",time[0]);
+    printf("the time is %.4d \n",time[0]);
 }
