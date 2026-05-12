@@ -56,11 +56,11 @@ int main(int argc, char** argv) {
         result = dot_product;
 	double time_end = MPI_Wtime();
 	time = time_end - time_start;
+	printf("the number of processors: %d \n",size);
+    	printf("the dot product of A and B is %d \n",result);
+    	printf("the time is %.4e \n\n",time);
     }
 
-    printf("the number of processors: %d \n",size);
     MPI_Finalize();
 
-    printf("the dot product of A and B is %d \n",result);
-    printf("the time is %.4e \n\n",time);
 }
