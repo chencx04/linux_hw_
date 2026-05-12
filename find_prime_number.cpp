@@ -4,6 +4,7 @@
 int main(int argc, char** argv) {
     MPI_Init(&argc, &argv);
 
+    int MAX = 10000000;
     int result = 0;
     MPI_Barrier(MPI_COMM_WORLD);
     double start_time = MPI_Wtime();
@@ -20,26 +21,26 @@ int main(int argc, char** argv) {
     int i = 3;
     int is_prime = 1;
     int count = 0;
-    while (scale * size + rank < 10000000){
+    while (scale * size + rank <= MAX){
         // 判断x是否是素数
         x = scale * size + rank;
         if (x > 2){
             if (x % 2 == 0){
                 is_prime = 0;
-                break;
             }
-            i = 3;
-            while (i*i <= x){
-                if (x % i == 0){
-                    is_prime = 0;
-                    break;
-                }
-                i = i + 2;
-            }
-
-        }
-        if (is_prime == 1){
-            count = count + 1;
+	    else{
+            	i = 3;
+            	while (i*i <= x){
+                	if (x % i == 0){
+                    		is_prime = 0;
+                    		break;
+                	}
+                	i = i + 2;
+	    	}
+	    }
+	    if (is_prime == 1){
+		    count = count + 1;
+	    }
         }
         is_prime = 1;
         scale = scale + 1;
