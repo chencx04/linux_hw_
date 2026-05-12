@@ -1,5 +1,6 @@
 #include <iostream>
 #include <mpi.h>
+#include <math.h>
 
 int main(int argc, char** argv) {
     
@@ -14,7 +15,7 @@ int main(int argc, char** argv) {
     MPI_Comm_size(MPI_COMM_WORLD, &size);
 
     double h = 1e-8; // 单位网格的长度 
-    double len = 1 / size; // 每个进程需要计算的区间长度
+    double len = 1.0 / size; // 每个进程需要计算的区间长度
     double a = rank * len; // 每个进程计算区间的起点
     double b = a + len; // 每个进程计算区间的终点
 
@@ -38,15 +39,16 @@ int main(int argc, char** argv) {
     f2 = exp(b);
     sum += (f1 + f2) * (len - (number-1) * h) / 2;
 
-    MPI_Reduce($sum, $result, 1, MPI_DOUBLE, MPI_SUM, 0, MPI_COMM_WORLD);
+    MPI_Reduce(&sum, &result, 1, MPI_DOUBLE, MPI_SUM, 0, MPI_COMM_WORLD);
 
     if (rank == 0) {
         double end_time = MPI_Wtime();
-        double time = end_time -start_time;
+        double time = end_time - start_time;
         printf("the number of processors is %d \n", size);
-        printf("the integral of exp(x) from 0 to 1 is %f \n", result);
+        printf("the integral of exp(x) from 0 to 1 is %.14f \n", result);
         printf("the time is %.4e \n \n", time);
     }
+
 
     MPI_Finalize();
 
