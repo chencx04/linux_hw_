@@ -1,0 +1,48 @@
+Running main() from /home/chencx/googletest/googletest/src/gtest_main.cc
+[==========] Running 12 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 7 tests from InitializationTest
+[ RUN      ] InitializationTest.Dim2
+[       OK ] InitializationTest.Dim2 (0 ms)
+[ RUN      ] InitializationTest.Dim3
+[       OK ] InitializationTest.Dim3 (0 ms)
+[ RUN      ] InitializationTest.Dim4
+[       OK ] InitializationTest.Dim4 (0 ms)
+[ RUN      ] InitializationTest.Dim5
+[       OK ] InitializationTest.Dim5 (0 ms)
+[ RUN      ] InitializationTest.Dim6
+[       OK ] InitializationTest.Dim6 (0 ms)
+[ RUN      ] InitializationTest.Copy
+[       OK ] InitializationTest.Copy (0 ms)
+[ RUN      ] InitializationTest.Move
+[       OK ] InitializationTest.Move (0 ms)
+[----------] 7 tests from InitializationTest (0 ms total)
+
+[----------] 1 test from InitializationTet
+[ RUN      ] InitializationTet.InvalidInput
+[       OK ] InitializationTet.InvalidInput (0 ms)
+[----------] 1 test from InitializationTet (0 ms total)
+
+[----------] 1 test from ClearTest
+[ RUN      ] ClearTest.Clear
+[       OK ] ClearTest.Clear (0 ms)
+[----------] 1 test from ClearTest (0 ms total)
+
+[----------] 1 test from CreateTest
+[ RUN      ] CreateTest.Create
+[       OK ] CreateTest.Create (26 ms)
+[----------] 1 test from CreateTest (26 ms total)
+
+[----------] 1 test from OperatorTest
+[ RUN      ] OperatorTest.Operator
+[       OK ] OperatorTest.Operator (22 ms)
+[----------] 1 test from OperatorTest (22 ms total)
+
+[----------] 1 test from ZeroTest
+[ RUN      ] ZeroTest.ZeroOut
+[       OK ] ZeroTest.ZeroOut (0 ms)
+[----------] 1 test from ZeroTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 12 tests from 6 test suites ran. (49 ms total)
+[  PASSED  ] 12 tests.
